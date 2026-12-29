@@ -44,7 +44,7 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; white-space: nowrap; cursor: pointer; }
     .btn-lg { padding: 14px 22px; border-radius: 14px; }
     .btn-sm { padding: 9px 12px; font-size: .84rem; border-radius: 10px; }
-    .btn-primary { background: linear-gradient(120deg, var(--emerald), var(--emerald-soft) 45%, var(--blue)); color: #03231a; }
+    .btn-primary { background: linear-gradient(120deg, var(--emerald), var(--emerald-soft) 45%, var(--blue)); color: #09090b; }
     .btn-ghost { background: rgba(148,163,184,.06); border-color: var(--line-2); color: var(--text); }
     .icon-btn { width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 11px; border: 1px solid var(--line); background: rgba(148,163,184,.05); color: var(--muted); cursor: pointer; }
     .hero { position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 24px 64px; display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); gap: 56px; align-items: center; }
@@ -131,9 +131,13 @@
     .saved-panel { border-radius: 20px; padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--line); background: var(--glass); }
     .about-grid { border-radius: 20px; padding: 28px; display: grid; gap: 14px; max-width: 760px; border: 1px solid var(--line); background: var(--glass); }
     .about-grid p { color: var(--text-2); }
-    .footer { max-width: 1200px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .footer { max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .footer p { margin: 0; color: var(--muted); }
+    .footer a { color: var(--muted); transition: color .2s ease; }
+    .footer a:hover { color: var(--emerald); }
     .to-top, .toasts { position: fixed; }
-    .to-top { right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 15px; border: 0; background: var(--emerald); color: #03231a; display: grid; place-items: center; }
+    .to-top { right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(52,211,153,0.12); color: var(--emerald); display: grid; place-items: center; z-index: 9999; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; box-shadow: 0 8px 24px rgba(52,211,153,0.18); }
+    .to-top:hover { transform: translateY(-3px); background: rgba(52,211,153,0.22); box-shadow: 0 12px 32px rgba(52,211,153,0.32); }
     .toasts { left: 50%; bottom: 24px; transform: translateX(-50%); width: min(92vw, 380px); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
     .toast { padding: 12px 16px; border-radius: 13px; background: #111827; border: 1px solid var(--line-2); }
     @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -521,7 +525,7 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
 
   <footer class="footer">
     <p>Data from <a href="https://github.com/ripienaar/free-for-dev" target="_blank" rel="noopener noreferrer">free-for-dev</a>. Built with HTML, CSS and vanilla JavaScript. Built by <a href="https://github.com/Ayush739085" target="_blank" rel="noopener noreferrer">Ayush Singh</a>.</p>
-    <a class="link-muted" href="#top">Back to top</a>
+    <a class="link-muted" id="back-to-top" href="#top">Back to top</a>
   </footer>
 
   <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>
@@ -1499,10 +1503,15 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       });
 
       window.addEventListener("scroll", function () {
-        els.toTop.hidden = window.scrollY < 700;
+        els.toTop.hidden = window.scrollY < 300;
       }, { passive: true });
 
       els.toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+      const backToTop = $("back-to-top");
+      if (backToTop) backToTop.addEventListener("click", function (e) {
+        e.preventDefault();
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       });
     }

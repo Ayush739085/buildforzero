@@ -655,6 +655,41 @@ html {
   .tool-card { padding: 1rem; }
 }
 
+/* ---------- Final UI polish (footer + back-to-top) ---------- */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 32px 24px 40px;
+  color: rgba(244, 244, 245, 0.72);
+}
+.footer p { color: rgba(244, 244, 245, 0.72); margin: 0; }
+.footer a { color: rgba(244, 244, 245, 0.72); transition: color .2s ease; }
+.footer a:hover { color: #34d399; }
+
+.btn-primary,
+a[href*="github"].btn-primary {
+  color: #09090b !important;
+  font-weight: 600;
+}
+
+.to-top {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  z-index: 9999 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(52, 211, 153, 0.18);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.to-top:hover {
+  transform: translateY(-3px);
+  background: rgba(52, 211, 153, 0.22);
+  box-shadow: 0 12px 32px rgba(52, 211, 153, 0.32);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
