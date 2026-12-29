@@ -1,6 +1,6 @@
 // Bump CACHE_NAME on every release (e.g. buildforzero-v19) so stale
 // caches are evicted on activate. Keep in sync with the app version.
-const CACHE_NAME = 'buildforzero-v25';
+const CACHE_NAME = 'buildforzero-v26';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

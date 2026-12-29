@@ -655,12 +655,69 @@ html {
   .tool-card { padding: 1rem; }
 }
 
+/* ---------- Quick-filter chip "est." badge ---------- */
+.est {
+  /* Gap comes from .chip's flex gap; this only sizes the pill */
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: #03231a;
+  background: linear-gradient(120deg, rgba(52, 211, 153, 0.35), rgba(96, 165, 250, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+.chip { flex: 0 0 auto; }
+
 /* ---------- Final UI polish (footer + back-to-top) ---------- */
 html, body { overflow-x: hidden; }
 body { max-width: 100%; }
 .grid, .tool-card, .card-actions, .card-actions .btn { max-width: 100%; box-sizing: border-box; }
 .card-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .card-actions .btn { white-space: nowrap; min-width: 0; }
+
+@media (max-width: 600px) {
+  /* Every top-level container stays inside the viewport width */
+  .hero,
+  .toolbar,
+  .search,
+  .toolbar-row,
+  .grid,
+  #grid,
+  .grid > *,
+  .toolbar > *,
+  .cards-wrap,
+  .section,
+  .explore,
+  .footer,
+  .stats {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Grid tracks must be allowed to shrink (min-width: 0) so card content
+     cannot force a 416-492px track inside a 292-340px container */
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .grid,
+  #grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > *,
+  .toolbar > * { min-width: 0; }
+
+  #grid > *,
+  .tool-card,
+  .cat-item {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .chips { max-width: 100%; }
+  .chip { max-width: 100%; }
+  .chip .est { font-size: 0.65rem; }
+}
 
 @media (max-width: 430px) {
   body { padding: 0 10px; }
@@ -673,6 +730,7 @@ body { max-width: 100%; }
   .to-top { width: 40px !important; height: 40px !important; right: 16px; bottom: 16px; }
   main { padding-bottom: 72px; }
 }
+
 .footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding: 32px 24px 40px;

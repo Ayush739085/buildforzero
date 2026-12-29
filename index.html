@@ -870,7 +870,7 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
         var on = !!state.quick[q.id];
         return '<button type="button" class="chip" data-quick="' + escapeHtml(q.id) + '" aria-pressed="' + on + '"' +
           (q.est ? ' data-tip="Keyword estimate. Verify on the provider site."' : "") + ">" +
-          escapeHtml(q.label) + (q.est ? '<span class="est">est.</span>' : "") + "</button>";
+          escapeHtml(q.label) + (q.est ? '<span class="est"> est.</span>' : "") + "</button>";
       }).join("");
     }
 
