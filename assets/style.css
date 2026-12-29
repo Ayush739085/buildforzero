@@ -644,17 +644,6 @@ html {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 
-.cat-item {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-  .gradient-text { font-size: 2.25rem; }
-  .search-wrap { padding-right: 0.5rem; }
-  .kbd:not(.hidden) { display: none; }
-  .tool-card { padding: 1rem; }
-}
-
 /* ---------- Quick-filter chip "est." badge ---------- */
 .est {
   /* Gap comes from .chip's flex gap; this only sizes the pill */
