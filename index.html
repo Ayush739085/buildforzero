@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildForZero by Ayush Singh — Build Anything for ₹0</title>
+  <meta name="description" content="Search over 1,000 free developer tools, APIs, cloud services and AI resources, sourced from the free-for-dev list.">
+  <meta property="og:title" content="BuildForZero — Free Developer Tools Directory">
+  <meta property="og:description" content="Search over 1,000 free developer tools, APIs, cloud services and AI resources, sourced from the free-for-dev list.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#09090b">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <!-- Critical CSS: keeps the page dark and laid out even if assets/style.css cannot load. -->
+  <style id="critical-css">
+    /* Fallback styles. Keep this subset in sync with the main sheet. The full
+       design lives in assets/style.css. This block keeps the layout intact
+       if that file cannot be loaded. */
+    :root { --emerald: #34d399; --emerald-soft: #6ee7b7; --blue: #60a5fa; --purple: #a78bfa; --text: #f8fafc; --text-2: #cbd5e1; --muted: #94a3b8; --faint: #64748b; --line: rgba(148,163,184,.12); --line-2: rgba(148,163,184,.22); --glass: rgba(17,24,39,.6); }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: #09090b; color-scheme: dark; scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: #09090b; color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    h1, h2, h3 { margin: 0; font-family: "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -0.025em; line-height: 1.08; font-weight: 650; }
+    p { margin: 0; } a { color: inherit; } button { font: inherit; } ul { margin: 0; padding: 0; list-style: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: absolute; top: -80px; left: 12px; }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ic-sm { width: 15px; height: 15px; }
+    .bg-layer { position: fixed; inset: 0; z-index: -1; background: #09090b; }
+    .topbar { position: sticky; top: 0; z-index: 80; background: rgba(9,9,11,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: none; }    .nav { position: relative; max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(140deg, var(--emerald), var(--blue)); color: #03231a; }
+    .brand-mark .ic { width: 18px; height: 18px; }
+    .nav-links { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(148,163,184,.05); border: 1px solid var(--line); }
+    .nav-links a { padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 500; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-toggle { display: none; }
+    .mobile-menu { display: none; }
+    .mobile-menu.is-open { display: flex; flex-direction: column; gap: 4px; position: absolute; top: 100%; left: 0; right: 0; padding: 12px 16px; background: rgba(9,9,11,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .mobile-menu.is-open a { padding: 10px 12px; border-radius: 10px; color: var(--text-2); text-decoration: none; }
+    .mobile-menu.is-open a:hover { background: rgba(148,163,184,.08); color: var(--text); }    .badge-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgba(52,211,153,.18); color: var(--emerald); font-size: .72rem; font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; white-space: nowrap; cursor: pointer; }
+    .btn-lg { padding: 14px 22px; border-radius: 14px; }
+    .btn-sm { padding: 9px 12px; font-size: .84rem; border-radius: 10px; }
+    .btn-primary { background: linear-gradient(120deg, var(--emerald), var(--emerald-soft) 45%, var(--blue)); color: #03231a; }
+    .btn-ghost { background: rgba(148,163,184,.06); border-color: var(--line-2); color: var(--text); }
+    .icon-btn { width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 11px; border: 1px solid var(--line); background: rgba(148,163,184,.05); color: var(--muted); cursor: pointer; }
+    .hero { position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 24px 64px; display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); gap: 56px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 999px; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.25); color: var(--emerald); font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .hero-title { margin-top: 26px; font-size: clamp(2.7rem, 6.2vw, 4.9rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+    .zero { color: var(--emerald); }
+    .hero-sub { margin-top: 22px; max-width: 34rem; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .stats { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 36rem; border-radius: 14px; overflow: hidden; background: var(--glass); border: 1px solid var(--line); }
+    .stat { padding: 18px 20px; } .stat + .stat { border-left: 1px solid var(--line); }
+    .stat dt { color: var(--muted); font-size: .8rem; font-weight: 500; margin-bottom: 6px; }
+    .stat dd { margin: 0; font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.7rem; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat-text { font-size: 1.02rem !important; padding-top: 7px; }
+    .eco { position: relative; width: 100%; max-width: 580px; justify-self: end; aspect-ratio: 580 / 480; }
+    .eco-glow { position: absolute; border-radius: 50%; filter: blur(60px); z-index: -1; }
+    .eco-glow-a { width: 58%; height: 58%; left: 18%; top: 16%; background: rgba(52,211,153,.22); }
+    .eco-glow-b { width: 46%; height: 46%; right: 2%; bottom: 4%; background: rgba(96,165,250,.2); }
+    .eco-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .eco-line { fill: none; stroke: rgba(110,231,183,.55); stroke-width: 1.4; stroke-dasharray: 5 7; }
+    .eco-win, .eco-api, .eco-node { position: absolute; }
+    .eco-win { left: 4%; top: 30%; width: 54%; border-radius: 16px; overflow: hidden; background: #111827; border: 1px solid var(--line-2); }
+    .win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #334155; display: block; }
+    .win-bar span { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .68rem; color: var(--faint); }
+    .win-code { margin: 0; padding: 14px 16px 18px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(.56rem, 1.3vw, .74rem); line-height: 1.7; color: var(--text-2); white-space: pre; overflow: hidden; }
+    .k { color: #a78bfa; } .s { color: var(--emerald-soft); } .f { color: var(--blue); } .c { color: var(--faint); }
+    .eco-api { right: 2%; width: 36%; padding: 12px 14px; border-radius: 14px; background: #111827; border: 1px solid var(--line-2); }
+    .eco-api.a1 { top: 4%; } .eco-api.a2 { top: 52%; }
+    .api-head { display: flex; align-items: center; justify-content: space-between; }
+    .method { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .64rem; font-weight: 700; padding: 3px 6px; border-radius: 6px; color: var(--blue); background: rgba(96,165,250,.12); }
+    .method.post { color: #a78bfa; background: rgba(167,139,250,.12); }
+    .status-ok { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .66rem; color: var(--emerald); }
+    .api-path { margin-top: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem; color: var(--text-2); }
+    .api-bar { margin-top: 10px; height: 4px; border-radius: 4px; background: rgba(148,163,184,.14); overflow: hidden; }
+    .api-bar i { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--emerald), var(--blue)); }
+    .eco-node { display: grid; justify-items: center; }
+    .node-svg { width: 100%; height: auto; overflow: visible; }
+    .node-svg .stroke { fill: #0d1320; stroke: rgba(148,163,184,.42); stroke-width: 1.2; }
+    .node-svg .accent { fill: none; stroke: var(--emerald); stroke-width: 1.5; stroke-linecap: round; }
+    .node-svg .accent-b { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; }
+    .node-svg .accent-p { fill: none; stroke: var(--purple); stroke-width: 1.5; }
+    .node-label { margin-top: 8px; font-size: .7rem; font-weight: 600; color: var(--muted); }
+    .node-cloud { left: 10%; top: 0; width: 26%; } .node-db { left: 15%; bottom: -4%; width: 13%; } .node-ai { right: 6%; bottom: 2%; width: 22%; }
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particles i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--emerald-soft); opacity: .6; }
+    .explore { max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px; }
+    .section { max-width: 1200px; margin: 0 auto; padding: 56px 24px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); font-weight: 650; }
+    .section-kicker { color: var(--emerald); font-size: .86rem; font-weight: 600; margin-bottom: 8px; }
+    .muted { color: var(--muted); }
+    .glass { background: var(--glass); border: 1px solid var(--line); }
+    .toolbar { border-radius: 20px; padding: 18px; display: grid; gap: 14px; border: 1px solid var(--line); background: var(--glass); }
+    .search { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 12px 0 16px; border-radius: 15px; background: rgba(9,9,11,.7); border: 1px solid var(--line-2); }
+    .search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--text); font: 500 1rem Inter, sans-serif; }
+    .kbd-group { display: flex; gap: 6px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .select { height: 40px; padding: 0 14px; border-radius: 12px; background: rgba(9,9,11,.7); border: 1px solid var(--line-2); color: var(--text); font: 500 .9rem Inter, sans-serif; }
+    .select-cat { min-width: 220px; flex: 1 1 220px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(148,163,184,.05); color: var(--muted); font-size: .86rem; font-weight: 500; cursor: pointer; }
+    .chip[aria-pressed="true"] { color: #03231a; background: linear-gradient(120deg, var(--emerald), var(--blue)); border-color: transparent; }
+    .result-line { color: var(--muted); font-size: .92rem; }
+    .status { margin-top: 18px; padding: 18px 20px; border-radius: 14px; background: rgba(96,165,250,.07); border: 1px solid rgba(96,165,250,.26); color: var(--text-2); }
+    .status.is-error { background: rgba(248,113,113,.07); border-color: rgba(248,113,113,.32); }
+    .status code { color: var(--emerald-soft); word-break: break-all; }
+    .status-meta { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 24px; }
+    .card { display: flex; flex-direction: column; gap: 12px; min-height: 252px; padding: 20px; border-radius: 20px; background: #111827; border: 1px solid var(--line); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cat { min-width: 0; padding: 5px 10px; border-radius: 8px; font-size: .74rem; font-weight: 600; color: var(--blue); background: rgba(96,165,250,.1); border: 1px solid rgba(96,165,250,.18); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-title { font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.12rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-desc { color: var(--muted); font-size: .9rem; line-height: 1.6; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; }
+    .tag { font-size: .72rem; padding: 3px 9px; border-radius: 7px; color: var(--text-2); background: rgba(148,163,184,.09); border: 1px solid var(--line); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-top: 4px; }
+    .card-actions .btn { width: 100%; }
+    .more-wrap { display: flex; justify-content: center; margin-top: 32px; }
+    .cat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .cat-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); color: var(--text); text-align: left; cursor: pointer; }
+    .cat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cat-count { font-size: .8rem; font-weight: 600; color: var(--emerald); padding: 3px 10px; border-radius: 999px; background: rgba(52,211,153,.1); }
+    .saved-panel { border-radius: 20px; padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--line); background: var(--glass); }
+    .about-grid { border-radius: 20px; padding: 28px; display: grid; gap: 14px; max-width: 760px; border: 1px solid var(--line); background: var(--glass); }
+    .about-grid p { color: var(--text-2); }
+    .footer { max-width: 1200px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .to-top, .toasts { position: fixed; }
+    .to-top { right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 15px; border: 0; background: var(--emerald); color: #03231a; display: grid; place-items: center; }
+    .toasts { left: 50%; bottom: 24px; transform: translateX(-50%); width: min(92vw, 380px); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+    .toast { padding: 12px 16px; border-radius: 13px; background: #111827; border: 1px solid var(--line-2); }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 767px) { .hero { grid-template-columns: 1fr; padding: 56px 24px 48px; gap: 44px; } .eco { justify-self: center; max-width: 560px; } .nav-links { display: none; } .nav-toggle { display: inline-grid; } }
+    @media (min-width: 768px) and (max-width: 960px) { .hero { grid-template-columns: 1fr; padding: 56px 24px 48px; gap: 44px; } .eco { justify-self: center; max-width: 560px; } }    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { grid-column: 1 / -1; border-left: 0; } .kbd-group { display: none; } .eco { height: 430px; aspect-ratio: auto; } .eco-lines { display: none; } .eco-win { left: 0; top: 17%; width: 66%; } .eco-api { right: 0; top: 0; width: 40%; } .eco-api.a2, .node-cloud { display: none; } .node-db { left: 2%; bottom: 0; width: 20%; } .node-ai { right: 0; bottom: 0; width: 24%; } .win-bar span { display: none; } }
+
+    /* ===== Stack Builder modal ===== */
+    .modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(9,9,11,.75); padding: 24px; }
+    .modal.is-open { display: flex; }
+    .modal-content { width: min(94vw, 720px); max-height: 92vh; overflow: auto; background: #111827; border: 1px solid var(--line-2); border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); display: flex; flex-direction: column; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .modal-header h3 { margin: 0; font-size: 1.15rem; }
+    .modal-body { padding: 16px 24px 20px; overflow-y: auto; }
+    .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 24px 20px; border-top: 1px solid var(--line); }
+
+    .stack-list { display: flex; flex-direction: column; gap: 10px; }
+    .stack-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(9,9,11,.4); }
+    .stack-item .thumb { width: 28px; height: 28px; border-radius: 8px; flex: none; border: 1px solid var(--line); }
+    .stack-item .meta { flex: 1; min-width: 0; }
+    .stack-item .name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stack-item .cat { font-size: .75rem; color: var(--muted); }
+    .stack-item .remove { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; flex: none; }
+    .stack-item .remove:hover { background: rgba(248,113,113,.15); color: #f87171; }
+
+    .stack-empty { text-align: center; padding: 40px 24px; color: var(--muted); }
+    .stack-empty p { margin: 8px 0 0; font-size: .95rem; }
+
+    /* ===== Comparison drawer ===== */
+    .drawer { position: fixed; inset: 0 auto 0 0; z-index: 130; width: min(92vw, 460px); height: 100vh; background: #111827; border-right: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .3s ease; box-shadow: 4px 0 20px -4px rgba(0,0,0,.4); }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer-overlay { position: fixed; inset: 0; z-index: 125; display: none; background: rgba(9,9,11,.5); }
+    .drawer-overlay.is-open { display: block; }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .drawer-header h3 { margin: 0; font-size: 1.1rem; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .drawer-footer { padding: 12px 20px; border-top: 1px solid var(--line); }
+
+    .comp-list { display: flex; flex-direction: column; gap: 8px; }
+    .comp-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(9,9,11,.4); cursor: pointer; }
+    .comp-item.is-compared { border-color: var(--emerald); background: rgba(52,211,153,.1); }
+    .comp-item .thumb { width: 28px; height: 28px; border-radius: 8px; flex: none; border: 1px solid var(--line); }
+    .comp-item .name { flex: 1; min-width: 0; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .comp-item .remove { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; display: grid; place-items: center; flex: none; }
+    .comp-item .remove:hover { background: rgba(248,113,113,.15); color: #f87171; }
+
+    /* ===== Export options ===== */
+    .export-options { display: grid; gap: 10px; }
+    .export-btn { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(9,9,11,.4); color: var(--text); cursor: pointer; text-align: left; font-size: .95rem; width: 100%; }
+    .export-btn:hover { background: rgba(148,163,184,.1); }
+    .export-btn svg { flex: none; }
+  </style>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+  <!-- Inline SVG icon sprite. No icon CDN is needed. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5 16 16"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-chevrons-down" viewBox="0 0 24 24"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="9" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="18"/><rect x="9" y="3" width="6" height="18"/><rect x="15" y="3" width="6" height="18"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  </svg>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+  </div>
+
+  <a class="skip-link" href="#explore">Skip to content</a>
+
+  <header class="topbar" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="BuildForZero home">
+        <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span>
+        <span class="brand-name">BuildForZero</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#explore" data-nav="explore">Explore</a></li>
+        <li><a href="#categories" data-nav="categories">Categories</a></li>
+        <li><a href="#saved" data-nav="saved">Saved Tools <span class="badge-count" id="saved-badge" hidden>0</span></a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Ayush739085/buildforzero" target="_blank" rel="noopener noreferrer">
+          <svg class="ic ic-sm"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="ic"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#explore" data-nav="explore">Explore</a>
+        <a href="#categories" data-nav="categories">Categories</a>
+        <a href="#saved" data-nav="saved">Saved Tools</a>
+        <a href="#about" data-nav="about">About</a>
+        <a class="mm-github" href="https://github.com/Ayush739085/buildforzero" target="_blank" rel="noopener noreferrer">
+          <svg class="ic ic-sm"><use href="#i-github"/></svg><span>View on GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="badge"><span class="badge-dot" aria-hidden="true"></span>The free developer ecosystem</span>
+        <h1 id="hero-title" class="hero-title">Build Anything for <span class="zero">₹0</span>.</h1>
+        <p class="hero-sub">Discover 1,000+ free developer tools, APIs, cloud services and AI resources. Everything you need to build without breaking your budget.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#explore"><svg class="ic ic-sm"><use href="#i-compass"/></svg><span>Explore Free Tools</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/Ayush739085/buildforzero" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm"><use href="#i-github"/></svg><span>Explore on GitHub</span></a>
+        </div>
+        <dl class="stats" aria-label="Live statistics">
+          <div class="stat"><dt>Total Tools</dt><dd id="stat-tools">—</dd></div>
+          <div class="stat"><dt>Total Categories</dt><dd id="stat-categories">—</dd></div>
+          <div class="stat"><dt>Last Updated</dt><dd id="stat-updated" class="stat-text">—</dd></div>
+        </dl>
+      </div>
+
+      <!-- Decorative ecosystem illustration. Pure HTML, CSS and inline SVG. -->
+      <div class="eco" aria-hidden="true">
+        <span class="eco-glow eco-glow-a"></span>
+        <span class="eco-glow eco-glow-b"></span>
+
+        <svg class="eco-lines" viewBox="0 0 580 480" preserveAspectRatio="xMidYMid meet">
+          <path class="eco-line" d="M200 100 Q280 40 359 55"/>
+          <path class="eco-line l2" d="M336 200 C370 170 330 110 359 55"/>
+          <path class="eco-line l3" d="M336 300 C348 300 350 290 359 285"/>
+          <path class="eco-line" d="M150 360 C146 366 134 372 122 378"/>
+          <path class="eco-line l2" d="M300 360 C340 392 380 372 417 360"/>
+          <path class="eco-line l3" d="M170 430 C250 462 330 452 417 420"/>
+          <g class="eco-node-dot-group">
+            <circle cx="359" cy="55" r="3.5" fill="#34d399"/><circle class="eco-node-ring" cx="359" cy="55" r="8"/>
+            <circle cx="359" cy="285" r="3.5" fill="#34d399"/><circle class="eco-node-ring" cx="359" cy="285" r="8" style="animation-delay:-1.2s"/>
+            <circle cx="122" cy="378" r="3.5" fill="#60a5fa"/><circle class="eco-node-ring" cx="122" cy="378" r="8" style="animation-delay:-2.4s"/>
+            <circle cx="417" cy="360" r="3.5" fill="#a78bfa"/><circle class="eco-node-ring" cx="417" cy="360" r="8" style="animation-delay:-.6s"/>
+          </g>
+        </svg>
+
+        <!-- Editor window -->
+        <div class="eco-win">
+          <div class="win-bar"><i></i><i></i><i></i><span>tools.ts</span></div>
+          <pre class="win-code"><span class="k">const</span> tools = <span class="k">await</span> <span class="f">fetch</span>(url)
+  .then(<span class="f">r</span> =&gt; r.json());
+
+<span class="k">const</span> ai = tools.<span class="f">filter</span>(t =&gt;
+  t.tags.<span class="f">includes</span>(<span class="s">'AI &amp; ML'</span>)
+);
+<span class="c">// free tiers, from the list</span>
+ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</span>);</pre>
+        </div>
+
+        <!-- API cards -->
+        <div class="eco-api a1">
+          <div class="api-head"><span class="method">GET</span><span class="status-ok">200 OK</span></div>
+          <div class="api-path">/api/tools?tag=hosting</div>
+          <div class="api-bar"><i></i></div>
+        </div>
+        <div class="eco-api a2">
+          <div class="api-head"><span class="method post">POST</span><span class="status-ok">201 Created</span></div>
+          <div class="api-path">/api/bookmarks</div>
+          <div class="api-bar"><i style="width:38%"></i></div>
+        </div>
+
+        <!-- Cloud -->
+        <div class="eco-node node-cloud">
+          <svg class="node-svg" viewBox="0 0 120 84">
+            <path class="stroke" d="M34 66h52a18 18 0 0 0 1.6-35.9A26 26 0 0 0 38.5 25 20 20 0 0 0 34 66z"/>
+            <path class="accent-b" d="M46 50h28M50 58h18"/>
+          </svg>
+          <span class="node-label">Cloud</span>
+        </div>
+
+        <!-- Database -->
+        <div class="eco-node node-db">
+          <svg class="node-svg" viewBox="0 0 100 110">
+            <ellipse class="stroke" cx="50" cy="20" rx="34" ry="12"/>
+            <path class="stroke" d="M16 20v70c0 6.6 15.2 12 34 12s34-5.4 34-12V20"/>
+            <path class="accent" d="M16 50c0 6.6 15.2 12 34 12s34-5.4 34-12"/>
+            <path class="accent" d="M16 78c0 6.6 15.2 12 34 12s34-5.4 34-12"/>
+          </svg>
+          <span class="node-label">Database</span>
+        </div>
+
+        <!-- AI chip -->
+        <div class="eco-node node-ai">
+          <svg class="node-svg" viewBox="0 0 100 100">
+            <rect class="stroke" x="26" y="26" width="48" height="48" rx="8"/>
+            <rect class="accent-p" x="40" y="40" width="20" height="20" rx="4"/>
+            <path class="accent" d="M26 40H14M26 60H14M74 40h12M74 60h12M40 26V14M60 26V14M40 74v12M60 74v12"/>
+          </svg>
+          <span class="node-label">AI models</span>
+        </div>
+
+        <div class="particles">
+          <i style="left:12%;top:18%;animation-delay:0s"></i>
+          <i style="left:46%;top:8%;animation-delay:-1.2s"></i>
+          <i style="left:78%;top:30%;animation-delay:-2.4s"></i>
+          <i style="left:90%;top:70%;animation-delay:-3.6s"></i>
+          <i style="left:30%;top:88%;animation-delay:-.8s"></i>
+          <i style="left:64%;top:52%;animation-delay:-4.2s"></i>
+          <i style="left:4%;top:60%;animation-delay:-2.8s"></i>
+          <i style="left:52%;top:96%;animation-delay:-1.8s"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLORE ================= -->
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Explore</p>
+          <h2 id="explore-title">Find free tools for your stack</h2>
+        </div>
+        <p class="result-line" id="result-line" aria-live="polite">Loading resources…</p>
+      </div>
+
+      <div class="toolbar glass">
+        <label class="search" for="search-input">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="search-input" type="search" placeholder="Search tools, descriptions, tags…" autocomplete="off" aria-describedby="search-hint">
+          <span class="kbd-group" id="search-hint" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd><kbd>/</kbd></span>
+        </label>
+
+        <div class="toolbar-row">
+          <label class="sr-only" for="category-select">Category</label>
+          <select id="category-select" class="select select-cat"></select>
+          <label class="sr-only" for="sort-select">Sort results</label>
+          <select id="sort-select" class="select">
+            <option value="az">Sort: A–Z</option>
+            <option value="za">Sort: Z–A</option>
+            <option value="category">Sort: Category</option>
+          </select>
+          <button class="btn btn-ghost btn-sm clear-btn" id="clear-filters" type="button" hidden>
+            <svg class="ic ic-sm"><use href="#i-x"/></svg><span>Clear all filters</span>
+          </button>
+        </div>
+
+        <div class="chips" id="quick-chips" role="group" aria-label="Quick filters. Every selected filter must match."></div>
+        <div class="active-row" id="active-row" aria-live="polite"></div>
+      </div>
+
+      <div id="status" class="status" role="status" hidden></div>
+      <div id="grid" class="grid"></div>
+
+      <div class="more-wrap">
+        <button class="btn btn-ghost" id="load-more" type="button" hidden>
+          <svg class="ic ic-sm"><use href="#i-chevrons-down"/></svg><span>Load more</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Browse</p>
+          <h2 id="categories-title">Categories</h2>
+        </div>
+        <p class="muted">Select a category to see its resources.</p>
+      </div>
+      <ul class="cat-list" id="cat-list"></ul>
+    </section>
+
+    <!-- ================= SAVED ================= -->
+    <section class="section" id="saved" aria-labelledby="saved-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Your stack</p>
+          <h2 id="saved-title">Saved tools</h2>
+        </div>
+      </div>
+      <div class="saved-panel glass">
+        <p id="saved-summary">You have not saved any tools yet.</p>
+        <div class="stack-actions">
+          <button class="btn btn-primary" id="show-saved" type="button">
+            <svg class="ic ic-sm"><use href="#i-bookmark"/></svg><span>Show saved tools</span>
+          </button>
+          <button class="btn btn-ghost" id="stack-builder-btn" type="button">
+            <svg class="ic ic-sm"><use href="#i-stack"/></svg><span>Stack Builder</span>
+          </button>
+          <button class="btn btn-ghost" id="compare-btn" type="button">
+            <svg class="ic ic-sm"><use href="#i-compare"/></svg><span>Compare</span>
+          </button>
+          <button class="btn btn-ghost" id="export-stack-btn" type="button">
+            <svg class="ic ic-sm"><use href="#i-export"/></svg><span>Export stack</span>
+          </button>
+          <button class="btn btn-ghost" id="share-stack-btn" type="button">
+            <svg class="ic ic-sm"><use href="#i-link"/></svg><span>Share my stack</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">About</p>
+          <h2 id="about-title">About BuildForZero</h2>
+        </div>
+      </div>
+
+      <div class="about-stats">
+        <div class="stat-badge">
+          <span class="stat-value">1,470+</span>
+          <span class="stat-label">Free Tools</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-value">57</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-value">Weekly</span>
+          <span class="stat-label">Auto-Updated</span>
+        </div>
+      </div>
+
+      <div class="about-grid glass">
+        <div class="about-col">
+          <p>BuildForZero turns the <a href="https://github.com/ripienaar/free-for-dev" target="_blank" rel="noopener noreferrer">free-for-dev</a> list into a searchable directory. A Python script rebuilds the data every week through GitHub Actions.</p>
+
+          <div class="about-callout">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <span>Free tiers change often—verify limits on the provider's site. Tags marked "est." are keyword-matched.</span>
+          </div>
+
+          <p class="about-attribution muted">The original list belongs to its contributors. This project's code is <a href="https://github.com/Ayush739085/buildforzero/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT licensed</a>. See the README for details.</p>
+        </div>
+
+        <div class="about-col">
+          <div class="tech-stack">
+            <p class="section-kicker">Tech stack</p>
+            <div class="pill-row">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">Vanilla JS</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">GitHub Actions</span>
+              <span class="tech-pill">GitHub Pages</span>
+            </div>
+          </div>
+
+          <div class="built-by">
+            <p class="muted" style="margin: 0 0 10px 0;">Built by <a href="https://github.com/Ayush739085" target="_blank" rel="noopener noreferrer">Ayush Singh</a>.</p>
+            <div class="action-buttons">
+              <a href="https://github.com/Ayush739085/buildforzero" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><svg class="ic ic-sm"><use href="#i-github"/></svg><span>View on GitHub</span></a>
+              <a href="https://github.com/Ayush739085/buildforzero/issues/new" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg class="ic ic-sm"><use href="#i-github"/></svg><span>Suggest a Tool</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Data from <a href="https://github.com/ripienaar/free-for-dev" target="_blank" rel="noopener noreferrer">free-for-dev</a>. Built with HTML, CSS and vanilla JavaScript. Built by <a href="https://github.com/Ayush739085" target="_blank" rel="noopener noreferrer">Ayush Singh</a>.</p>
+    <a class="link-muted" href="#top">Back to top</a>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>
+    <svg class="ic"><use href="#i-arrow-up"/></svg>
+  </button>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Stack Builder modal -->
+  <div class="modal" id="stack-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="stack-modal-title">Stack Builder</h3>
+        <button class="icon-btn" id="stack-modal-close" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="stack-list" id="stack-list"></div>
+        <div class="stack-empty" id="stack-empty">
+          <p>Your stack is empty. Bookmark tools from Explore to build a stack.</p>
+        </div>
+      </div>
+      <div class="modal-footer" style="flex-wrap: wrap; gap: 10px;">
+        <button class="btn btn-ghost" id="stack-clear-btn" type="button">Clear all</button>
+        <button class="btn btn-ghost" id="stack-export-md-btn" type="button">Export Markdown</button>
+        <button class="btn btn-ghost" id="stack-copy-mermaid-btn" type="button">Copy Mermaid</button>
+        <button class="btn btn-primary" id="stack-close-btn" type="button">Done</button>
+      </div>
+      <div id="stack-mermaid-container" style="padding: 0 24px 20px; display: none;">
+        <div class="mermaid" id="stack-mermaid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+  <div class="drawer" id="compare-drawer" aria-label="Compare tools" aria-modal="true">
+    <div class="drawer-header">
+      <h3>Compare</h3>
+      <button class="icon-btn" id="compare-drawer-close" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <p class="muted" style="font-size:.85rem">Select up to 3 saved tools to compare.</p>
+      <div class="comp-list" id="comp-list"></div>
+    </div>
+    <div class="drawer-footer">
+      <span id="comp-count" style="font-size:.9rem;color:var(--muted)">0 / 3 selected</span>
+      <button class="btn btn-primary" id="compare-close-btn" type="button">Done</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var PAGE_SIZE = 24;
+    var DATA_JSON = "data/tools.json";
+    var DATA_JS = "data/tools.js";
+    var BOOKMARK_KEY = "buildforzero_saved:v1";
+
+    var QUICK = [
+      { id: "nocard", label: "No Credit Card", est: true },
+      { id: "AI & ML", label: "AI & ML" },
+      { id: "Hosting", label: "Hosting" },
+      { id: "Database", label: "Database" },
+      { id: "Open Source", label: "Open Source" },
+      { id: "API", label: "APIs" },
+      { id: "Security", label: "Security" },
+      { id: "Analytics", label: "Analytics" },
+      { id: "Storage", label: "Storage" },
+      { id: "Monitoring", label: "Monitoring" },
+      { id: "Developer Tools", label: "Developer Tools" }
+    ];
+
+    var state = {
+      tools: [],
+      meta: null,
+      byId: {},
+      query: "",
+      category: "All",
+      quick: {},
+      sort: "az",
+      visible: PAGE_SIZE,
+      savedOnly: false,
+      filtered: [],
+      stack: loadBookmarks(),
+      comparing: {},
+      bookmarks: loadBookmarks(),
+      dataSource: ""
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var els = {
+      search: $("search-input"),
+      category: $("category-select"),
+      sort: $("sort-select"),
+      chips: $("quick-chips"),
+      active: $("active-row"),
+      clear: $("clear-filters"),
+      grid: $("grid"),
+      status: $("status"),
+      more: $("load-more"),
+      result: $("result-line"),
+      toasts: $("toasts"),
+      toTop: $("to-top"),
+      navToggle: $("nav-toggle"),
+      mobileMenu: $("mobile-menu"),
+      catList: $("cat-list"),
+      savedBadge: $("saved-badge"),
+      savedSummary: $("saved-summary"),
+      showSaved: $("show-saved"),
+      stackBuilderBtn: $("stack-builder-btn"),
+      compareBtn: $("compare-btn"),
+      exportStackBtn: $("export-stack-btn"),
+      shareStackBtn: $("share-stack-btn"),
+      stackModal: $("stack-modal"),
+      stackList: $("stack-list"),
+      stackEmpty: $("stack-empty"),
+      drawerOverlay: $("drawer-overlay"),
+      compareDrawer: $("compare-drawer"),
+      compList: $("comp-list")
+    };
+
+    var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    /* ---------- helpers ---------- */
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function icon(name, extra) {
+      return '<svg class="ic' + (extra ? " " + extra : "") + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+    }
+
+    function formatNumber(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function toast(message, kind) {
+      var node = document.createElement("div");
+      node.className = "toast" + (kind === "error" ? " toast-error" : "");
+      node.innerHTML = icon(kind === "error" ? "alert" : "check") + "<span></span>";
+      node.querySelector("span").textContent = message;
+      els.toasts.appendChild(node);
+      requestAnimationFrame(function () { node.classList.add("show"); });
+      setTimeout(function () {
+        node.classList.remove("show");
+        setTimeout(function () { node.remove(); }, 320);
+      }, 2400);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "Unknown";
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "Unknown";
+      return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function countUp(node, target) {
+      if (reduceMotion || !target) { node.textContent = formatNumber(target); return; }
+      var start = null, duration = 900;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        node.textContent = formatNumber(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function scrollToExplore() {
+      var target = $("explore");
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+
+    /* ---------- bookmarks (localStorage, fails safe) ---------- */
+
+    // Bookmarks/stack/compare live in memory only for the current session.
+    // Nothing is read from or written to localStorage, so state resets on reload.
+    function loadBookmarks() {
+      return {};
+    }
+
+    function saveBookmarks() {
+      // In-memory only for the current session; nothing is persisted to localStorage.
+      return true;
+    }
+
+    function isSaved(id) { return !!state.bookmarks[String(id)]; }
+
+    // Single source of truth for the saved-tools count: normalized string IDs
+    // that actually resolve to a loaded tool. Used by the navbar badge, the
+    // "You have X saved tools" text, and all four modals/buttons.
+    function getSavedTools() {
+      return Object.keys(state.bookmarks).filter(function (id) {
+        return id && id !== "null" && id !== "undefined" && !!state.byId[String(id)];
+      });
+    }
+
+    function savedCount() {
+      return getSavedTools().length;
+    }
+
+    function toggleBookmark(id) {
+      id = String(id);
+      var tool = state.byId[id];
+      if (!tool) return;
+      if (isSaved(id)) {
+        delete state.bookmarks[id];
+        toast("Removed " + tool.name + " from saved tools");
+      } else {
+        state.bookmarks[id] = true;
+        toast("Saved " + tool.name);
+      }
+      saveBookmarks();
+      updateSavedUi();
+      if (state.savedOnly) {
+        applyFilters(false);
+      } else {
+        refreshCardState(id);
+      }
+    }
+
+    function updateSavedUi() {
+      var ids = getSavedTools();
+      var count = ids.length;
+      els.savedBadge.textContent = count;
+      els.savedBadge.hidden = count === 0;
+      els.showSaved.disabled = false;
+      els.savedSummary.innerHTML = count === 0
+        ? "You have not saved any tools yet. Use the bookmark icon on a card to add one."
+        : "You have <strong>" + formatNumber(count) + "</strong> saved " + (count === 1 ? "tool" : "tools") + " on this device.";
+    }
+
+    /* ---------- copy link ---------- */
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      ta.remove();
+      if (!ok) throw new Error("Copy is not available in this browser.");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      }
+      return new Promise(function (resolve) { fallbackCopy(text); resolve(); });
+    }
+
+    /* ---------- filtering ---------- */
+
+    function matchesQuick(tool, key) {
+      if (key === "nocard") return !!(tool.signals && tool.signals.no_credit_card_hint);
+      return (tool.tags || []).indexOf(key) !== -1;
+    }
+
+    function matchesQuery(tool, tokens) {
+      if (!tokens.length) return true;
+      var haystack = (tool.name + " " + tool.description + " " + tool.category + " " + (tool.tags || []).join(" ")).toLowerCase();
+      for (var i = 0; i < tokens.length; i++) {
+        if (haystack.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    function applyFilters(resetPage) {
+      if (resetPage !== false) state.visible = PAGE_SIZE;
+      var tokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      var quickKeys = Object.keys(state.quick).filter(function (k) { return state.quick[k]; });
+
+      var results = state.tools.filter(function (tool) {
+        if (state.savedOnly && !isSaved(tool.id)) return false;
+        if (state.category !== "All" && tool.category !== state.category) return false;
+        for (var i = 0; i < quickKeys.length; i++) {
+          if (!matchesQuick(tool, quickKeys[i])) return false;
+        }
+        return matchesQuery(tool, tokens);
+      });
+
+      results.sort(function (a, b) {
+        if (state.sort === "za") return b.name.localeCompare(a.name);
+        if (state.sort === "category") return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name);
+      });
+
+      state.filtered = results;
+      renderChips();
+      renderActive(quickKeys, tokens);
+      renderGrid();
+    }
+
+    /* ---------- rendering ---------- */
+
+    function renderChips() {
+      els.chips.innerHTML = QUICK.map(function (q) {
+        var on = !!state.quick[q.id];
+        return '<button type="button" class="chip" data-quick="' + escapeHtml(q.id) + '" aria-pressed="' + on + '"' +
+          (q.est ? ' data-tip="Keyword estimate. Verify on the provider site."' : "") + ">" +
+          escapeHtml(q.label) + (q.est ? '<span class="est">est.</span>' : "") + "</button>";
+      }).join("");
+    }
+
+    function renderActive(quickKeys, tokens) {
+      var pills = [];
+      if (state.savedOnly) pills.push({ label: "Saved only", kind: "saved" });
+      if (state.category !== "All") pills.push({ label: state.category, kind: "category" });
+      quickKeys.forEach(function (k) {
+        var meta = QUICK.filter(function (q) { return q.id === k; })[0];
+        pills.push({ label: meta ? meta.label : k, kind: "quick", key: k });
+      });
+      if (tokens.length) pills.push({ label: "“" + state.query.trim() + "”", kind: "query" });
+
+      els.active.innerHTML = pills.map(function (p) {
+        return '<span class="pill">' + escapeHtml(p.label) +
+          '<button type="button" aria-label="Remove filter ' + escapeHtml(p.label) + '" data-remove="' + p.kind + '"' +
+          (p.key ? ' data-key="' + escapeHtml(p.key) + '"' : "") + ">" + icon("x") + "</button></span>";
+      }).join("");
+      els.clear.hidden = pills.length === 0;
+    }
+
+    function cardHtml(tool, index) {
+      var saved = isSaved(tool.id);
+      var tags = (tool.tags || []).slice(0, 3).map(function (t) {
+        return '<span class="tag">' + escapeHtml(t) + "</span>";
+      }).join("");
+      var est = tool.signals && tool.signals.no_credit_card_hint
+        ? '<span class="tag tag-est" data-tip="Keyword estimate. Verify on the provider site.">No card, est.</span>' : "";
+      var safeName = escapeHtml(tool.name);
+      return (
+        '<article class="card" data-id="' + escapeHtml(tool.id) + '" style="--i:' + Math.min(index, 12) + '">' +
+          '<div class="card-top">' +
+            '<span class="cat" title="' + escapeHtml(tool.category) + '">' + escapeHtml(tool.category) + "</span>" +
+            '<button type="button" class="icon-btn bookmark' + (saved ? " is-saved" : "") + '" data-action="bookmark" aria-pressed="' + saved + '"' +
+              ' data-tip="' + (saved ? "Remove bookmark" : "Save tool") + '" aria-label="' + (saved ? "Remove " : "Save ") + safeName + '">' +
+              icon("bookmark") + "</button>" +
+          "</div>" +
+          '<h3 class="card-title" title="' + safeName + '">' + safeName + "</h3>" +
+          '<p class="card-desc">' + escapeHtml(tool.description) + "</p>" +
+          '<div class="tags">' + tags + est + "</div>" +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-action="copy" aria-label="Copy link for ' + safeName + '">' + icon("link", "ic-sm") + "<span>Copy link</span></button>" +
+            '<a class="btn btn-primary btn-sm" href="' + escapeHtml(tool.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + safeName + ' in a new tab">' + icon("external", "ic-sm") + "<span>Open tool</span></a>" +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    function skeletonHtml(n) {
+      var out = [];
+      for (var i = 0; i < n; i++) {
+        out.push('<div class="card skeleton" aria-hidden="true" style="--i:' + i + '"><span class="sk sk-cat"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div>');
+      }
+      return out.join("");
+    }
+
+    function renderGrid() {
+      var total = state.filtered.length;
+      var shown = state.filtered.slice(0, state.visible);
+
+      els.result.innerHTML = total
+        ? "Showing <strong>" + formatNumber(shown.length) + "</strong> of <strong>" + formatNumber(total) + "</strong> matching resources"
+        : "No matching resources";
+
+      if (!total) {
+        var msg = state.savedOnly && savedCount() === 0
+          ? "You have not saved any tools yet. Use the bookmark icon on a card to add one."
+          : "Nothing matches these filters. Try a shorter search or clear a filter.";
+        els.grid.innerHTML =
+          '<div class="empty glass">' +
+            '<svg class="empty-art" viewBox="0 0 132 90" aria-hidden="true">' +
+              '<rect class="e-fill" x="14" y="16" width="104" height="58" rx="12"/>' +
+              '<path class="e-stroke" d="M30 36h44M30 48h30"/>' +
+              '<circle class="e-accent" cx="98" cy="60" r="13"/><path class="e-stroke" d="M92 60h12"/>' +
+            "</svg>" +
+            "<h3>No results</h3><p>" + escapeHtml(msg) + "</p>" +
+            '<button type="button" class="btn btn-ghost btn-sm" data-action="reset">Clear all filters</button>' +
+          "</div>";
+        els.more.hidden = true;
+        return;
+      }
+
+      els.grid.innerHTML = shown.map(cardHtml).join("");
+      els.more.hidden = total <= state.visible;
+    }
+
+    function refreshCardState(id) {
+      var cards = els.grid.querySelectorAll(".card[data-id]");
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute("data-id") !== id) continue;
+        var btn = cards[i].querySelector('[data-action="bookmark"]');
+        var saved = isSaved(id);
+        var tool = state.byId[id];
+        btn.classList.toggle("is-saved", saved);
+        btn.setAttribute("aria-pressed", String(saved));
+        btn.setAttribute("data-tip", saved ? "Remove bookmark" : "Save tool");
+        btn.setAttribute("aria-label", (saved ? "Remove " : "Save ") + (tool ? tool.name : "tool"));
+      }
+    }
+
+    function categoryCount(name) {
+      return state.tools.filter(function (t) { return t.category === name; }).length;
+    }
+
+    function renderCategoryOptions() {
+      var opts = ['<option value="All">All categories</option>'];
+      state.meta.categories.forEach(function (c) {
+        var name = (typeof c === "string") ? c : c.name;
+        opts.push('<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + " (" + formatNumber(categoryCount(name)) + ")</option>");
+      });
+      els.category.innerHTML = opts.join("");
+    }
+
+    function renderCategoryList() {
+      els.catList.innerHTML = state.meta.categories.map(function (c) {
+        var name = (typeof c === "string") ? c : c.name;
+        return '<li><button type="button" class="cat-item" data-category="' + escapeHtml(name) + '">' +
+          '<span class="cat-name">' + escapeHtml(name) + '</span><span class="cat-count">' + formatNumber(categoryCount(name)) + "</span></button></li>";
+      }).join("");
+    }
+
+    function syncControls() {
+      els.search.value = state.query;
+      els.category.value = state.category;
+      els.sort.value = state.sort;
+    }
+
+    function resetFilters() {
+      state.query = "";
+      state.category = "All";
+      state.quick = {};
+      state.sort = "az";
+      state.savedOnly = false;
+      syncControls();
+      applyFilters();
+    }
+
+    /* ---------- navigation ---------- */
+
+    function setMenu(open) {
+      els.mobileMenu.classList.toggle("is-open", open);
+      els.navToggle.setAttribute("aria-expanded", String(open));
+      els.navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      els.navToggle.innerHTML = icon(open ? "x" : "menu");
+    }
+
+    function closeMenuIfOpen() {
+      if (els.mobileMenu.classList.contains("is-open")) { setMenu(false); return true; }
+      return false;
+    }
+
+    function showSavedTools() {
+      if (getSavedTools().length === 0) {
+        toast("No saved tools yet. Click the bookmark icon on any card to save one.");
+        return;
+      }
+      state.savedOnly = true;
+      syncControls();
+      applyFilters();
+      scrollToExplore();
+    }
+
+    /* ---------- stack builder ---------- */
+
+    function toggleStack(id) {
+      id = String(id);
+      if (state.stack[id]) {
+        delete state.stack[id];
+        toast("Removed from stack");
+      } else {
+        state.stack[id] = true;
+        toast("Added to stack");
+      }
+      renderStack();
+      updateStackButtons();
+      updateSavedUi();
+    }
+
+    function renderStack() {
+      var stackList = $("stack-list");
+      var stackEmpty = $("stack-empty");
+      var ids = Object.keys(state.stack).filter(function (id) {
+        return id && id !== "null" && id !== "undefined" && !!state.byId[String(id)];
+      });
+
+      if (!ids.length) {
+        stackList.innerHTML = "";
+        stackEmpty.hidden = false;
+        $("stack-mermaid-container").style.display = "none";
+        return;
+      }
+      stackEmpty.hidden = true;
+      stackList.innerHTML = ids.map(function (id) {
+        var tool = state.byId[String(id)];
+        var compared = !!state.comparing[String(id)];
+        var safeName = escapeHtml(tool.name);
+        return (
+          '<div class="stack-item">' +
+            '<img class="thumb" src="' + escapeHtml(tool.url) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'\';">' +
+            '<span class="thumb-fallback" style="display:none;width:28px;height:28px;border-radius:8px;background:var(--emerald);color:#03231a;display:grid;place-items:center;font-weight:700;font-size:.7rem">' +
+              escapeHtml(tool.name.charAt(0).toUpperCase()) +
+            '</span>' +
+            '<div class="meta">' +
+              '<div class="name" title="' + safeName + '">' + safeName + "</div>" +
+              '<div class="cat">' + escapeHtml(tool.category) + "</div>" +
+            '</div>' +
+            '<button type="button" class="remove" data-action="stack-remove" data-id="' + escapeHtml(id) + '" aria-label="Remove ' + safeName + ' from stack">' +
+              icon("x", "ic-sm") +
+            '</button>' +
+            (compared
+              ? '<button type="button" class="remove" data-action="compare-remove" data-id="' + escapeHtml(id) + '" aria-label="Remove ' + safeName + ' from compare" style="background:rgba(52,211,153,.15);color:#34d399;border-color:#34d399">' +
+                icon("x", "ic-sm") +
+              '</button>'
+              : '<button type="button" class="remove" data-action="compare-add" data-id="' + escapeHtml(id) + '" aria-label="Add ' + safeName + ' to compare" style="opacity:.6">' +
+                icon("compare", "ic-sm") +
+              '</button>') +
+          '</div>'
+        );
+      }).join("");
+
+      // Render Mermaid Diagram
+      var container = $("stack-mermaid-container");
+      var mermaidEl = $("stack-mermaid");
+      if (ids.length) {
+        container.style.display = "block";
+        // Sanitize labels: strip characters that break Mermaid v10.9.1 syntax.
+        function sanitizeLabel(value) {
+          return String(value == null ? "" : value)
+            .replace(/["<>\[\](){};\n\r]/g, "")
+            .trim();
+        }
+        var mermaidCode = "flowchart TD\\n";
+        ids.forEach(function(id, i) {
+          var tool = state.byId[String(id)];
+          var label = sanitizeLabel(tool.name);
+          if (!label) label = "Tool";
+          mermaidCode += '  n' + i + '["' + label + '"]\\n';
+          if (i > 0) {
+            mermaidCode += '  n' + (i - 1) + ' --> n' + i + '\\n';
+          }
+        });
+        mermaidEl.textContent = mermaidCode;
+        mermaidEl.removeAttribute("data-processed");
+        if (window.mermaid) {
+          try {
+            // Remove any existing fallback message before rendering.
+            var oldFallback = container.querySelector(".mermaid-fallback");
+            if (oldFallback) oldFallback.remove();
+            window.mermaid.init(undefined, mermaidEl);
+          } catch (err) {
+            console.error("Mermaid render failed. Generated text:\n" + mermaidCode, err);
+            mermaidEl.textContent = "";
+            var fallback = document.createElement("p");
+            fallback.className = "muted mermaid-fallback";
+            fallback.style.padding = "12px 0";
+            fallback.textContent = "Could not render the diagram for this stack.";
+            container.appendChild(fallback);
+          }
+        }
+      } else {
+        container.style.display = "none";
+      }
+    }
+
+    function updateStackButtons() {
+      var count = getSavedTools().length;
+      els.stackBuilderBtn.disabled = false;
+      els.compareBtn.disabled = false;
+      els.exportStackBtn.disabled = false;
+      els.shareStackBtn.disabled = false;
+    }
+
+    /* ---------- comparison drawer ---------- */
+
+    function toggleCompare(id) {
+      id = String(id);
+      if (state.comparing[id]) {
+        delete state.comparing[id];
+      } else {
+        var comparedCount = Object.keys(state.comparing).length;
+        if (comparedCount >= 3 && !state.comparing[id]) {
+          toast("You can compare up to 3 tools");
+          return;
+        }
+        state.comparing[id] = true;
+      }
+      renderStack();
+      renderCompare();
+      updateCompareCount();
+    }
+
+    function renderCompare() {
+      var compList = $("comp-list");
+      var ids = Object.keys(state.comparing).filter(function (id) {
+        return id && id !== "null" && id !== "undefined" && !!state.byId[String(id)];
+      });
+      compList.innerHTML = ids.map(function (id) {
+        var tool = state.byId[String(id)];
+        var safeName = escapeHtml(tool.name);
+        return (
+          '<div class="comp-item is-compared" data-id="' + escapeHtml(id) + '">' +
+            '<img class="thumb" src="' + escapeHtml(tool.url) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'\';">' +
+            '<span class="thumb-fallback" style="display:none;width:28px;height:28px;border-radius:8px;background:var(--emerald);color:#03231a;display:grid;place-items:center;font-weight:700;font-size:.7rem">' +
+              escapeHtml(tool.name.charAt(0).toUpperCase()) +
+            '</span>' +
+            '<div class="name" title="' + safeName + '">' + safeName + "</div>" +
+            '<button type="button" class="remove" data-action="compare-remove" data-id="' + escapeHtml(id) + '" aria-label="Remove ' + safeName + ' from compare">' +
+              icon("x", "ic-sm") +
+            '</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function updateCompareCount() {
+      var count = Object.keys(state.comparing).length;
+      var compCount = $("comp-count");
+      compCount.textContent = count + " / 3 selected";
+    }
+
+    /* ---------- export ---------- */
+
+    function buildStackData() {
+      var ids = Object.keys(state.stack).filter(function (id) {
+        return id && id !== "null" && id !== "undefined" && !!state.byId[String(id)];
+      });
+      return ids.map(function (id) {
+        var tool = state.byId[String(id)];
+        return {
+          id: tool.id,
+          name: tool.name,
+          url: tool.url,
+          category: tool.category,
+          description: tool.description,
+          tags: tool.tags || []
+        };
+      });
+    }
+
+    function exportMarkdown() {
+      var items = buildStackData();
+      if (!items.length) { toast("Nothing to export"); return; }
+      var lines = ["# BuildForZero Stack", "", "Exported from BuildForZero — free developer tools directory.", ""];
+      items.forEach(function (t) {
+        lines.push("## " + escapeHtml(t.name));
+        lines.push("- **Category:** " + escapeHtml(t.category));
+        lines.push("- **URL:** " + escapeHtml(t.url));
+        if (t.description) lines.push("- **Description:** " + escapeHtml(t.description));
+        if (t.tags.length) lines.push("- **Tags:** " + t.tags.map(function (tg) { return "`" + escapeHtml(tg) + "`"; }).join(", "));
+        lines.push("");
+      });
+      download("buildforzero-stack.md", lines.join("\n"), "text/markdown");
+      toast("Stack exported as Markdown");
+    }
+
+    function exportJSON() {
+      var items = buildStackData();
+      if (!items.length) { toast("Nothing to export"); return; }
+      var payload = {
+        exported_at: new Date().toISOString(),
+        source: "BuildForZero",
+        source_url: "https://github.com/Ayush739085/buildforzero",
+        tools: items
+      };
+      download("buildforzero-stack.json", JSON.stringify(payload, null, 2), "application/json");
+      toast("Stack exported as JSON");
+    }
+
+    function download(filename, content, type) {
+      var blob = new Blob([content], { type: type });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------- events ---------- */
+
+    function bindEvents() {
+      var timer = null;
+      els.search.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          state.query = els.search.value;
+          applyFilters();
+        }, 120);
+      });
+
+      els.search.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          state.query = "";
+          els.search.value = "";
+          applyFilters();
+          els.search.blur();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        var typing = /INPUT|TEXTAREA|SELECT/.test(tag);
+        if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+          e.preventDefault();
+          scrollToExplore();
+          els.search.focus();
+          els.search.select();
+        } else if (e.key === "/" && !typing) {
+          e.preventDefault();
+          scrollToExplore();
+          els.search.focus();
+          els.search.select();
+        } else if (e.key === "Escape") {
+          closeMenuIfOpen();
+        }
+      });
+
+      els.category.addEventListener("change", function () {
+        state.category = els.category.value;
+        applyFilters();
+      });
+
+      els.sort.addEventListener("change", function () {
+        state.sort = els.sort.value;
+        applyFilters();
+      });
+
+      els.chips.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-quick]");
+        if (!btn) return;
+        var key = btn.getAttribute("data-quick");
+        state.quick[key] = !state.quick[key];
+        applyFilters();
+      });
+
+      els.active.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-remove]");
+        if (!btn) return;
+        var kind = btn.getAttribute("data-remove");
+        if (kind === "saved") state.savedOnly = false;
+        if (kind === "category") state.category = "All";
+        if (kind === "quick") state.quick[btn.getAttribute("data-key")] = false;
+        if (kind === "query") state.query = "";
+        syncControls();
+        applyFilters();
+      });
+
+      els.clear.addEventListener("click", resetFilters);
+
+      els.grid.addEventListener("click", function (e) {
+        if (e.target.closest('[data-action="reset"]')) { resetFilters(); return; }
+        var actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        var card = actionBtn.closest(".card[data-id]");
+        if (!card) return;
+        var id = card.getAttribute("data-id");
+        var tool = state.byId[id];
+        if (!tool) return;
+        var action = actionBtn.getAttribute("data-action");
+        if (action === "bookmark") toggleBookmark(id);
+        if (action === "copy") {
+          copyText(tool.url).then(
+            function () { toast("Link copied to clipboard"); },
+            function () { toast("Copy failed. Select the link manually.", "error"); }
+          );
+        }
+      });
+
+      els.more.addEventListener("click", function () {
+        state.visible += PAGE_SIZE;
+        renderGrid();
+      });
+
+      els.catList.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-category]");
+        if (!btn) return;
+        state.category = btn.getAttribute("data-category");
+        state.savedOnly = false;
+        syncControls();
+        applyFilters();
+        scrollToExplore();
+      });
+
+      els.showSaved.addEventListener("click", showSavedTools);
+
+      els.stackBuilderBtn.addEventListener("click", function () {
+        renderStack();
+        els.stackModal.classList.add("is-open");
+      });
+
+      els.compareBtn.addEventListener("click", function () {
+        if (savedCount() < 2) { toast("Save at least 2 tools to compare", "error"); return; }
+        renderCompare();
+        updateCompareCount();
+        els.drawerOverlay.classList.add("is-open");
+        els.compareDrawer.classList.add("is-open");
+      });
+
+      els.exportStackBtn.addEventListener("click", function () {
+        var hasStack = Object.keys(state.stack).some(function (id) { return !!state.byId[id]; });
+        if (!hasStack) { toast("Nothing to export"); return; }
+        var modal = $("stack-modal");
+        modal.classList.remove("is-open");
+        setTimeout(function () {
+          exportMarkdown();
+          exportJSON();
+          toast("Stack exported as Markdown + JSON");
+        }, 150);
+      });
+
+      els.shareStackBtn.addEventListener("click", function () {
+        var ids = Object.keys(state.stack).filter(function (id) { return !!state.byId[id]; });
+        if (!ids.length) { toast("Your stack is empty"); return; }
+        var url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set("stack", ids.join(","));
+        copyText(url.toString()).then(
+          function () { toast("Stack link copied to clipboard!"); },
+          function () { toast("Copy failed.", "error"); }
+        );
+      });
+
+      $("stack-modal-close").addEventListener("click", function () {
+        els.stackModal.classList.remove("is-open");
+      });
+
+      $("stack-close-btn").addEventListener("click", function () {
+        els.stackModal.classList.remove("is-open");
+      });
+
+      $("stack-clear-btn").addEventListener("click", function () {
+        state.stack = {};
+        renderStack();
+        updateStackButtons();
+        updateSavedUi();
+        saveBookmarks();
+        applyFilters(false);
+      });
+
+      $("stack-export-md-btn").addEventListener("click", function () {
+        exportMarkdown();
+      });
+
+      $("stack-copy-mermaid-btn").addEventListener("click", function () {
+        var mermaidEl = $("stack-mermaid");
+        if (mermaidEl) {
+          copyText(mermaidEl.textContent).then(
+            function () { toast("Mermaid code copied to clipboard"); },
+            function () { toast("Copy failed.", "error"); }
+          );
+        }
+      });
+
+      $("compare-drawer-close").addEventListener("click", function () {
+        els.drawerOverlay.classList.remove("is-open");
+        els.compareDrawer.classList.remove("is-open");
+      });
+
+      $("compare-close-btn").addEventListener("click", function () {
+        els.drawerOverlay.classList.remove("is-open");
+        els.compareDrawer.classList.remove("is-open");
+      });
+
+      $("drawer-overlay").addEventListener("click", function () {
+        els.drawerOverlay.classList.remove("is-open");
+        els.compareDrawer.classList.remove("is-open");
+      });
+
+      els.stackList.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        var action = btn.getAttribute("data-action");
+        if (action === "stack-remove") { toggleStack(id); return; }
+        if (action === "compare-add") { toggleCompare(id); return; }
+        if (action === "compare-remove") { toggleCompare(id); return; }
+      });
+
+      els.compList.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        if (btn.getAttribute("data-action") === "compare-remove") toggleCompare(id);
+      });
+
+      els.navToggle.addEventListener("click", function () {
+        setMenu(!els.mobileMenu.classList.contains("is-open"));
+      });
+
+      document.querySelectorAll("[data-nav]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var key = link.getAttribute("data-nav");
+          closeMenuIfOpen();
+          if (key === "saved") {
+            e.preventDefault();
+            showSavedTools();
+          }
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 960) setMenu(false);
+      });
+
+      window.addEventListener("scroll", function () {
+        els.toTop.hidden = window.scrollY < 700;
+      }, { passive: true });
+
+      els.toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    }
+
+    /* ---------- data loading ---------- */
+
+    /* A failure carries kind, url, status and a message. Every field is
+       a plain string or number, so the console shows readable text. */
+    function failure(kind, url, status, message) {
+      var err = new Error(kind);
+      err.kind = kind;
+      err.url = url;
+      err.status = status;
+      err.message = message || "";
+      return err;
+    }
+
+    function fetchJson(url) {
+      return fetch(url, { cache: "no-cache" }).then(
+        function (res) {
+          if (!res.ok) throw failure("http", url, res.status, res.statusText);
+          return res.text().then(function (text) {
+            try {
+              return JSON.parse(text);
+            } catch (parseErr) {
+              throw failure("json", url, res.status, parseErr.message);
+            }
+          });
+        },
+        function (netErr) {
+          throw failure("network", url, null, (netErr && netErr.message) || "request blocked");
+        }
+      );
+    }
+
+    function loadScriptData(url) {
+      return new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = url;
+        script.onload = function () {
+          script.remove();
+          if (window.FREEDEV_DATA) resolve(window.FREEDEV_DATA);
+          else reject(failure("script", url, null, "script loaded but window.FREEDEV_DATA is missing"));
+        };
+        script.onerror = function () {
+          script.remove();
+          reject(failure("network", url, null, "script could not load"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function validateData(data, url) {
+      if (!data || !Array.isArray(data.tools)) {
+        throw failure("shape", url, null, "the file has no tools list");
+      }
+      return data;
+    }
+
+    /* Primary: fetch data/tools.json. Fallback: data/tools.js, which works
+       when the page is opened from disk (file://). */
+    function loadToolData() {
+      var jsonUrl = new URL(DATA_JSON, document.baseURI).href;
+      var jsUrl = new URL(DATA_JS, document.baseURI).href;
+
+      return fetchJson(jsonUrl).then(
+        function (data) {
+          state.dataSource = "json";
+          return validateData(data, jsonUrl);
+        },
+        function (primaryErr) {
+          return loadScriptData(jsUrl).then(
+            function (data) {
+              state.dataSource = "script";
+              state.fallbackReason = primaryErr;
+              return validateData(data, jsUrl);
+            },
+            function () { throw primaryErr; }
+          );
+        }
+      );
+    }
+
+    function describeFailure(err) {
+      var where = err && err.url ? err.url : "data/tools.json";
+      var status = err && err.status != null ? "HTTP " + err.status : (err && err.kind ? err.kind : "error");
+      var fix;
+      switch (err && err.kind) {
+        case "http":
+          fix = err.status === 404
+            ? "The server could not find this file. The server is probably running from a folder that is not the project folder. Stop it and run <code>python3 serve.py</code> from the project folder."
+            : "The server responded with an error. Check the server log, then reload.";
+          break;
+        case "network":
+          fix = "The browser could not load this file. If you opened index.html directly from disk, run <code>python3 serve.py</code> in the project folder and open the address it prints.";
+          break;
+        case "json":
+          fix = "The file was found but is not valid JSON. Regenerate it with <code>python3 parser.py</code>.";
+          break;
+        case "shape":
+        case "script":
+          fix = "The data file does not contain a tools list. Regenerate it with <code>python3 parser.py</code>.";
+          break;
+        default:
+          fix = "Reload the page. If the problem continues, check the browser console.";
+      }
+      return { where: where, status: status, fix: fix };
+    }
+
+    function showLoadError(err) {
+      var d = describeFailure(err);
+      els.grid.innerHTML = "";
+      els.more.hidden = true;
+      els.result.textContent = "Tool data is unavailable";
+      $("stat-tools").textContent = "—";
+      $("stat-categories").textContent = "—";
+      els.status.className = "status is-error";
+      els.status.hidden = false;
+      els.status.innerHTML =
+        "<strong>We could not load the tool list.</strong> " + d.fix +
+        '<div class="status-meta">Requested file: <code>' + escapeHtml(d.where) + "</code> · Result: " + escapeHtml(d.status) + "</div>";
+
+      var line = "[BuildForZero] Data load failed: " + (err && err.kind) +
+        " | file: " + (err && err.url) + " | " + d.status + (err && err.message ? " | " + err.message : "");
+      console.error(line);
+    }
+
+    /* ---------- init ---------- */
+
+    function init() {
+      try {
+        bindEvents();
+        els.grid.innerHTML = skeletonHtml(6);
+        updateSavedUi();
+
+        loadToolData()
+          .then(function (data) {
+            state.meta = data;
+            state.tools = data.tools.filter(function (t) { return t && t.id && t.name && t.url; });
+            state.tools.forEach(function (t) { state.byId[String(t.id)] = t; });
+            if (!state.tools.length) {
+              throw failure("shape", "", null, "the tools list is empty");
+            }
+
+            // Bookmarks/stack start empty for the current session (not persisted).
+            renderCategoryOptions();
+            renderCategoryList();
+            updateSavedUi();
+            updateStackButtons();
+            applyFilters();
+
+            // Check for shared stack
+            var params = new URLSearchParams(window.location.search);
+            var sharedStack = params.get("stack");
+            if (sharedStack) {
+              sharedStack.split(",").forEach(function (id) {
+                id = String(id);
+                if (state.byId[id]) state.stack[id] = true;
+              });
+              renderStack();
+              updateStackButtons();
+              updateSavedUi();
+              // Optional: highlight Saved tab if preferred, or just open modal
+              els.stackModal.classList.add("is-open");
+              // Clear URL
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            if (state.dataSource === "script") {
+              var why = state.fallbackReason;
+              var note = why ? "data/tools.json returned " + (why.status != null ? "HTTP " + why.status : why.kind) + ", so the page used data/tools.js." : "The page used data/tools.js.";
+              els.status.className = "status";
+              els.status.hidden = false;
+              els.status.innerHTML = "<strong>Loaded from the fallback data file.</strong> " + escapeHtml(note);
+            } else {
+              els.status.hidden = true;
+            }
+
+            countUp($("stat-tools"), state.tools.length);
+            countUp($("stat-categories"), data.total_categories || state.meta.categories.length);
+            $("stat-updated").textContent = formatDate(data.metadata.last_updated);
+          })
+          .catch(showLoadError);
+      } catch (err) {
+        console.error("Initialization error:", err);
+        showLoadError(err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("service-worker.js").catch(function () {});
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

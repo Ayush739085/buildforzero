@@ -1,0 +1,18 @@
+# Claude Code IDE tooling (auto-generated, not part of BuildForZero)
+.github/modernize/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local server artifacts
+*.log
