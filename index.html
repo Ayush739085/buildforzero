@@ -828,6 +828,31 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       renderChips();
       renderActive(quickKeys, tokens);
       renderGrid();
+
+      // Sync filter state to URL query params without history clutter
+      try {
+        var url = new URL(window.location.href);
+        var params = url.searchParams;
+        // Keep stack if present
+        var stackParam = params.get("stack");
+
+        params.forEach(function (val, key) {
+          if (key !== "stack") params.delete(key);
+        });
+        if (stackParam) params.set("stack", stackParam);
+
+        if (state.query.trim()) params.set("q", state.query.trim());
+        if (state.category && state.category !== "All") params.set("cat", state.category);
+        if (quickKeys.length === 1) params.set("tag", quickKeys[0]);
+        else if (quickKeys.length > 1) params.set("tag", quickKeys.join(","));
+        if (state.sort && state.sort !== "relevance" && state.sort !== "az") params.set("sort", state.sort);
+
+        var newSearch = params.toString();
+        var newUrl = url.pathname + (newSearch ? "?" + newSearch : "") + url.hash;
+        window.history.replaceState({}, document.title, newUrl);
+      } catch (e) {
+        // ignore history sync errors on restrictive origins
+      }
     }
 
     /* ---------- rendering ---------- */
@@ -1624,6 +1649,42 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
             // Bookmarks/stack start empty for the current session (not persisted).
             renderCategoryOptions();
             renderCategoryList();
+
+            // Read filter/sort state from URL query params if present
+            try {
+              var initParams = new URLSearchParams(window.location.search);
+              var qParam = initParams.get("q");
+              var catParam = initParams.get("cat");
+              var tagParam = initParams.get("tag");
+              var sortParam = initParams.get("sort");
+
+              if (qParam) {
+                state.query = qParam;
+                els.search.value = qParam;
+              }
+              if (catParam) {
+                // verify category exists
+                var matchCat = state.meta.categories.some(function (c) {
+                  var name = (typeof c === "string") ? c : c.name;
+                  return name.toLowerCase() === catParam.toLowerCase();
+                });
+                if (matchCat) {
+                  state.category = catParam;
+                  els.category.value = catParam;
+                }
+              }
+              if (tagParam) {
+                tagParam.split(",").forEach(function (t) {
+                  t = t.trim();
+                  if (t) state.quick[t] = true;
+                });
+              }
+              if (sortParam) {
+                state.sort = sortParam;
+                els.sort.value = sortParam;
+              }
+            } catch (e) {}
+
             updateSavedUi();
             updateStackButtons();
             applyFilters();
