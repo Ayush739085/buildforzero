@@ -751,42 +751,39 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
     }
 
     function showInstallUI() {
-      if (localStorage.getItem("bfz:install-dismissed") === "1") return;
+      if (localStorage.getItem("bfz:install-dismissed") === "1") { hideInstallUI(); return; }
       if (window.matchMedia("(display-mode: standalone)").matches) { hideInstallUI(); return; }
-      if (els.installBanner) els.installBanner.hidden = false;
+      // Menu Install button: always visible (unless dismissed or standalone)
       if (els.menuInstallBtn) els.menuInstallBtn.hidden = false;
+      // Install banner: only when Chrome has a deferredPrompt ready for one-click install
+      if (deferredPrompt && els.installBanner) els.installBanner.hidden = false;
+      else if (els.installBanner) els.installBanner.hidden = true;
     }
 
     function updateInstallUI() {
-      if (deferredPrompt) {
-        showInstallUI();
-      } else {
-        // iOS Safari: no beforeinstallprompt, show manual hint instead
-        if (!els.installBanner || els.installBanner.hidden) return;
-        if (localStorage.getItem("bfz:install-dismissed") === "1") { hideInstallUI(); return; }
-        if (window.matchMedia("(display-mode: standalone)").matches) { hideInstallUI(); return; }
-      }
+      showInstallUI();
     }
 
     function attemptInstall() {
-      if (!deferredPrompt) {
-        toast("To install, tap Share → Add to Home Screen.");
-        return;
-      }
-      deferredPrompt.prompt().then(function () {
-        return deferredPrompt.userChoice;
-      }).then(function (result) {
-        deferredPrompt = null;
-        if (result.outcome === "accepted") {
-          hideInstallUI();
-          localStorage.setItem("bfz:install-dismissed", "1");
-        } else {
+      if (deferredPrompt) {
+        deferredPrompt.prompt().then(function () {
+          return deferredPrompt.userChoice;
+        }).then(function (result) {
+          deferredPrompt = null;
+          if (result.outcome === "accepted") {
+            hideInstallUI();
+            localStorage.setItem("bfz:install-dismissed", "1");
+          } else {
+            showInstallUI();
+          }
+        }).catch(function () {
+          deferredPrompt = null;
           showInstallUI();
-        }
-      }).catch(function () {
-        deferredPrompt = null;
-        showInstallUI();
-      });
+        });
+      } else {
+        // Chrome hasn't fired beforeinstallprompt yet, or iOS Safari
+        toast("Tap browser menu (⋮) → Install app / Add to Home screen");
+      }
     }
 
     window.addEventListener("beforeinstallprompt", function (e) {
