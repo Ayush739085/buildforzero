@@ -6,7 +6,7 @@
 
 A sleek, searchable, and filterable directory of 1,470+ free developer tools, hosting, APIs, databases, and services across 57 categories.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://ayush739085.github.io/buildforzero/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://buildforzero.vercel.app)
 [![CI / Tests](https://img.shields.io/badge/CI-Passing-34d399?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Weekly Sync](https://img.shields.io/badge/Data-Auto%20Synced%20Weekly-6366f1?style=for-the-badge&logo=github)](.github/workflows/update.yml)
 [![License](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge)](#license)
@@ -103,7 +103,7 @@ python health_check.py
 1. Push this repository to `Ayush739085/buildforzero`.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main`, and choose `/ (root)`.
-4. Your site will be live at `https://ayush739085.github.io/buildforzero/`.
+4. Your site will be live at `https://buildforzero.vercel.app`.
 
 ---
 
