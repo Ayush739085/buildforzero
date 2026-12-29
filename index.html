@@ -391,9 +391,11 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
           <select id="category-select" class="select select-cat"></select>
           <label class="sr-only" for="sort-select">Sort results</label>
           <select id="sort-select" class="select">
-            <option value="az">Sort: A–Z</option>
-            <option value="za">Sort: Z–A</option>
-            <option value="category">Sort: Category</option>
+            <option value="relevance">Default Sort</option>
+            <option value="az">Name: A–Z</option>
+            <option value="za">Name: Z–A</option>
+            <option value="category">By Category</option>
+            <option value="tagged">Most Tagged</option>
           </select>
           <button class="btn btn-ghost btn-sm clear-btn" id="clear-filters" type="button" hidden>
             <svg class="ic ic-sm"><use href="#i-x"/></svg><span>Clear all filters</span>
@@ -813,6 +815,12 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       results.sort(function (a, b) {
         if (state.sort === "za") return b.name.localeCompare(a.name);
         if (state.sort === "category") return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
+        if (state.sort === "tagged") {
+          var countA = (a.tags && Array.isArray(a.tags)) ? a.tags.length : 0;
+          var countB = (b.tags && Array.isArray(b.tags)) ? b.tags.length : 0;
+          if (countB !== countA) return countB - countA;
+          return a.name.localeCompare(b.name);
+        }
         return a.name.localeCompare(b.name);
       });
 
