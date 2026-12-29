@@ -606,7 +606,8 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       stack: loadBookmarks(),
       comparing: {},
       bookmarks: loadBookmarks(),
-      dataSource: ""
+      dataSource: "",
+      loadStatus: "loading"
     };
 
     var $ = function (id) { return document.getElementById(id); };
@@ -886,6 +887,28 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
     }
 
     function renderGrid() {
+      if (state.loadStatus === "loading") {
+        els.grid.innerHTML = skeletonHtml(6);
+        els.more.hidden = true;
+        els.result.textContent = "Loading tools…";
+        return;
+      }
+      if (state.loadStatus === "error") {
+        els.result.textContent = "Tool data is unavailable";
+        els.more.hidden = true;
+        els.grid.innerHTML =
+          '<div class="empty glass" role="alert">' +
+            '<svg class="empty-art" viewBox="0 0 132 90" aria-hidden="true">' +
+              '<rect class="e-fill" x="14" y="16" width="104" height="58" rx="12"/>' +
+              '<path class="e-stroke" d="M30 36h44M30 48h30"/>' +
+              '<circle class="e-accent" cx="98" cy="60" r="13"/><path class="e-stroke" d="M92 60h12"/>' +
+            "</svg>" +
+            "<h3>Tools load nahi ho paaye</h3><p>The tool list could not be loaded. Check your connection and try again.</p>" +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="retry-load">Retry</button>' +
+          "</div>";
+        return;
+      }
+
       var total = state.filtered.length;
       var shown = state.filtered.slice(0, state.visible);
 
@@ -896,7 +919,7 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       if (!total) {
         var msg = state.savedOnly && savedCount() === 0
           ? "You have not saved any tools yet. Use the bookmark icon on a card to add one."
-          : "Nothing matches these filters. Try a shorter search or clear a filter.";
+          : "No tools match your filters. Try a shorter search or clear a filter.";
         els.grid.innerHTML =
           '<div class="empty glass">' +
             '<svg class="empty-art" viewBox="0 0 132 90" aria-hidden="true">' +
@@ -1283,6 +1306,13 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
 
       els.grid.addEventListener("click", function (e) {
         if (e.target.closest('[data-action="reset"]')) { resetFilters(); return; }
+        if (e.target.closest('[data-action="retry-load"]')) {
+          state.loadStatus = "loading";
+          els.status.hidden = true;
+          renderGrid();
+          init();
+          return;
+        }
         var actionBtn = e.target.closest("[data-action]");
         if (!actionBtn) return;
         var card = actionBtn.closest(".card[data-id]");
@@ -1550,12 +1580,10 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
     }
 
     function showLoadError(err) {
+      state.loadStatus = "error";
+      renderGrid();
+
       var d = describeFailure(err);
-      els.grid.innerHTML = "";
-      els.more.hidden = true;
-      els.result.textContent = "Tool data is unavailable";
-      $("stat-tools").textContent = "—";
-      $("stat-categories").textContent = "—";
       els.status.className = "status is-error";
       els.status.hidden = false;
       els.status.innerHTML =
@@ -1577,6 +1605,7 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
 
         loadToolData()
           .then(function (data) {
+            state.loadStatus = "loaded";
             state.meta = data;
             state.tools = data.tools.filter(function (t) { return t && t.id && t.name && t.url; });
             state.tools.forEach(function (t) { state.byId[String(t.id)] = t; });
