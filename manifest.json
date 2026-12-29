@@ -1,11 +1,29 @@
 {
+  "id": "./",
   "name": "BuildForZero",
   "short_name": "BuildForZero",
   "description": "Discover 1,000+ free developer tools, APIs, cloud services and AI resources.",
+  "lang": "en",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#09090b",
   "theme_color": "#09090b",
+  "screenshots": [
+    {
+      "src": "docs/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "docs/screenshot-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",

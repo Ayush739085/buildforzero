@@ -1,8 +1,14 @@
-const CACHE_NAME = 'buildforzero-v17';
+// Bump CACHE_NAME on every release (e.g. buildforzero-v19) so stale
+// caches are evicted on activate. Keep in sync with the app version.
+const CACHE_NAME = 'buildforzero-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './assets/style.css'
+  './assets/style.css',
+  './manifest.json',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
