@@ -189,6 +189,47 @@
     .export-btn:hover { background: rgba(148,163,184,.1); }
     .export-btn svg { flex: none; }
   </style>
+  <style id="install-css">
+    .install-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(9,9,11,.85);
+      backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-size: .9rem;
+      font-weight: 500;
+      margin: 12px auto 0;
+      max-width: 880px;
+      width: 92%;
+    }
+    .install-banner-text { flex: 1; }
+    .install-banner .btn-primary { min-width: 0; }
+    #install-banner-close { background: transparent; border: none; color: #94a3b8; padding: 4px; border-radius: 8px; }
+    #install-banner-close:hover { background: rgba(148,163,184,.12); color: #f8fafc; }
+
+    .mm-install {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(148,163,184,.05);
+      color: var(--text-2);
+      font-size: .92rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .mm-install:hover { background: rgba(148,163,184,.12); color: var(--text); }
+  </style>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,9 +308,23 @@
         <a class="mm-github" href="https://github.com/Ayush739085/buildforzero" target="_blank" rel="noopener noreferrer">
           <svg class="ic ic-sm"><use href="#i-github"/></svg><span>View on GitHub</span>
         </a>
+        <button id="menu-install-btn" class="mm-install">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Install App</span>
+        </button>
       </div>
     </nav>
   </header>
+
+  <!-- PWA install banner (shown until installed/dismissed) -->
+  <div id="install-banner" class="install-banner" hidden>
+    <span class="install-banner-text">Install BuildForZero as an app</span>
+    <button id="install-banner-btn" class="btn btn-primary btn-sm" aria-label="Install app">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Install</span>
+    </button>
+    <button id="install-banner-close" class="icon-btn" aria-label="Dismiss install banner">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
 
   <main>
     <!-- ================= HERO ================= -->
@@ -636,6 +691,10 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
       toTop: $("to-top"),
       navToggle: $("nav-toggle"),
       mobileMenu: $("mobile-menu"),
+      installBanner: $("install-banner"),
+      installBannerBtn: $("install-banner-btn"),
+      installBannerClose: $("install-banner-close"),
+      menuInstallBtn: $("menu-install-btn"),
       catList: $("cat-list"),
       savedBadge: $("saved-badge"),
       savedSummary: $("saved-summary"),
@@ -653,6 +712,7 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
     };
 
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var deferredPrompt = null;
 
     /* ---------- helpers ---------- */
 
@@ -682,6 +742,64 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
         setTimeout(function () { node.remove(); }, 320);
       }, 2400);
     }
+
+    /* ---------- PWA one-click install ---------- */
+
+    function hideInstallUI() {
+      if (els.installBanner) els.installBanner.hidden = true;
+      if (els.menuInstallBtn) els.menuInstallBtn.hidden = true;
+    }
+
+    function showInstallUI() {
+      if (localStorage.getItem("bfz:install-dismissed") === "1") return;
+      if (window.matchMedia("(display-mode: standalone)").matches) { hideInstallUI(); return; }
+      if (els.installBanner) els.installBanner.hidden = false;
+      if (els.menuInstallBtn) els.menuInstallBtn.hidden = false;
+    }
+
+    function updateInstallUI() {
+      if (deferredPrompt) {
+        showInstallUI();
+      } else {
+        // iOS Safari: no beforeinstallprompt, show manual hint instead
+        if (!els.installBanner || els.installBanner.hidden) return;
+        if (localStorage.getItem("bfz:install-dismissed") === "1") { hideInstallUI(); return; }
+        if (window.matchMedia("(display-mode: standalone)").matches) { hideInstallUI(); return; }
+      }
+    }
+
+    function attemptInstall() {
+      if (!deferredPrompt) {
+        toast("To install, tap Share → Add to Home Screen.");
+        return;
+      }
+      deferredPrompt.prompt().then(function () {
+        return deferredPrompt.userChoice;
+      }).then(function (result) {
+        deferredPrompt = null;
+        if (result.outcome === "accepted") {
+          hideInstallUI();
+          localStorage.setItem("bfz:install-dismissed", "1");
+        } else {
+          showInstallUI();
+        }
+      }).catch(function () {
+        deferredPrompt = null;
+        showInstallUI();
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      updateInstallUI();
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      hideInstallUI();
+      localStorage.setItem("bfz:install-dismissed", "1");
+    });
 
     function formatDate(iso) {
       if (!iso) return "Unknown";
@@ -1491,6 +1609,13 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
         setMenu(!els.mobileMenu.classList.contains("is-open"));
       });
 
+      els.installBannerBtn.addEventListener("click", function () { attemptInstall(); });
+      els.menuInstallBtn.addEventListener("click", function () { attemptInstall(); setMenu(false); });
+      els.installBannerClose.addEventListener("click", function () {
+        hideInstallUI();
+        localStorage.setItem("bfz:install-dismissed", "1");
+      });
+
       document.querySelectorAll("[data-nav]").forEach(function (link) {
         link.addEventListener("click", function (e) {
           var key = link.getAttribute("data-nav");
@@ -1738,6 +1863,8 @@ ai.<span class="f">slice</span>(<span class="s">0</span>, <span class="s">24</sp
         console.error("Initialization error:", err);
         showLoadError(err);
       }
+
+      updateInstallUI();
     }
 
     if (document.readyState === "loading") {
