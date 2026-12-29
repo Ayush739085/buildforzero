@@ -121,8 +121,8 @@
     .card-desc { color: var(--muted); font-size: .9rem; line-height: 1.6; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; }
     .tag { font-size: .72rem; padding: 3px 9px; border-radius: 7px; color: var(--text-2); background: rgba(148,163,184,.09); border: 1px solid var(--line); }
-    .card-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-top: 4px; }
-    .card-actions .btn { width: 100%; }
+    .card-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 8px; margin-top: 4px; }
+    .card-actions .btn { width: 100%; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .more-wrap { display: flex; justify-content: center; margin-top: 32px; }
     .cat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
     .cat-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); color: var(--text); text-align: left; cursor: pointer; }
